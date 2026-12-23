@@ -94,7 +94,7 @@ When the user provides reference page(s), analyze them to extract a pixel-level 
 
 For each dimension, extract **exact values** (hex colors, px/rem sizes, border-radius, shadow definitions, transition timings). Approximations are unacceptable.
 
-📖 **Load `references/extract-spec.md`** — the full 12-dimension extraction checklist (page frame, typography, color, buttons, forms, tables, cards, navigation, spacing, icons, interaction, sub-interfaces). Work through every dimension and record exact values.
+📖 **Load `.style-alignment/references/extract-spec.md`** — the full 12-dimension extraction checklist (page frame, typography, color, buttons, forms, tables, cards, navigation, spacing, icons, interaction, sub-interfaces). Work through every dimension and record exact values.
 
 ### Boundary Definition — The "Must NOT" Rules
 
@@ -157,7 +157,7 @@ If the user provides a design document:
 
 1. Compile all extracted dimensions into a structured markdown document.
 2. Save to `<project-root>/docs/design-spec.md` (or user-specified path).
-3. 📖 **Use `template/design-spec-template.md`** as the document structure (Design Tokens → Component Standards → Layout Standards → Interaction Standards → Sub-interface Standards → Forbidden Patterns → Freedom Zones → Revision History). Do not reinvent the structure.
+3. 📖 **Use `.style-alignment/template/design-spec-template.md`** as the document structure (Design Tokens → Component Standards → Layout Standards → Interaction Standards → Sub-interface Standards → Forbidden Patterns → Freedom Zones → Revision History). Do not reinvent the structure.
 
 ### User Review
 
@@ -180,7 +180,7 @@ For each page that needs alignment:
 3. Create a mental (or written) diff: what doesn't match?
 
 #### Step 2: Self-Audit Checklist
-📖 **Load `references/align-checklist.md`** and go through **every** item, pixel by pixel, before you change anything. Do not skip items.
+📖 **Load `.style-alignment/references/align-checklist.md`** and go through **every** item, pixel by pixel, before you change anything. Do not skip items.
 
 #### Step 3: Apply Changes
 1. Make all necessary changes to align the page.
@@ -252,6 +252,6 @@ Every update to the methodology document MUST include:
 
 ## References (load on demand)
 
-- `references/extract-spec.md` — 12-dimension pixel-level extraction checklist. **Load at Phase 2A.**
-- `references/align-checklist.md` — per-page pixel-by-pixel self-audit checklist. **Load at Phase 4, Step 2.**
-- `template/design-spec-template.md` — methodology document structure. **Use at Phase 3.**
+- `.style-alignment/references/extract-spec.md` — 12-dimension pixel-level extraction checklist. **Load at Phase 2A.**
+- `.style-alignment/references/align-checklist.md` — per-page pixel-by-pixel self-audit checklist. **Load at Phase 4, Step 2.**
+- `.style-alignment/template/design-spec-template.md` — methodology document structure. **Use at Phase 3.**

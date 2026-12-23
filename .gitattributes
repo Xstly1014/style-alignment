@@ -1,0 +1,5 @@
+install.sh text eol=lf
+scripts/*.mjs text eol=lf
+src/body.md text eol=lf
+SKILL.md text eol=lf
+adapters/** text eol=lf

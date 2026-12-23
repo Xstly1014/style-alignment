@@ -22,6 +22,8 @@ const COMPAT = `Requires read access to the frontend project's source (Vue/React
 
 const body = await readFile(join(root, 'src', 'body.md'), 'utf8');
 
+const projectBody = body.replace(/(`)(references\/|template\/)/g, '$1.style-alignment/$2');
+
 const fmStandard = `---
 name: style-alignment
 description: ${DESC}
@@ -52,9 +54,9 @@ const targets = [
   { path: 'SKILL.md', content: fmStandard + body },
   { path: 'adapters/claude-code/SKILL.md', content: fmClaude + body },
   { path: 'adapters/codex/SKILL.md', content: fmStandard + body },
-  { path: 'adapters/cursor/style-alignment.mdc', content: fmCursor + body },
+  { path: 'adapters/cursor/style-alignment.mdc', content: fmCursor + projectBody },
   // AGENTS.md is the universal plain-markdown form: body only, no frontmatter.
-  { path: 'adapters/agents-md/AGENTS.md', content: body },
+  { path: 'adapters/agents-md/AGENTS.md', content: projectBody },
 ];
 
 for (const t of targets) {

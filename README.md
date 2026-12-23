@@ -12,6 +12,8 @@ This skill aligns frontend pages to a unified, pixel-level design specification.
 
 ## Quick Install
 
+Requires Node.js 18 or newer. The npm command and both clone installers use the same cross-platform installer.
+
 ### Via npx (recommended)
 
 ```bash
@@ -33,7 +35,7 @@ git clone https://github.com/Xstly1014/style-alignment.git
 cd style-alignment
 
 # macOS/Linux
-./install.sh claude-code /path/to/project
+bash ./install.sh claude-code /path/to/project
 
 # Windows PowerShell
 .\install.ps1 -Platform claude-code -ProjectPath C:\path\to\project
@@ -47,9 +49,11 @@ cd style-alignment
 # The skill auto-loads when relevant. Place in project:
 .claude/skills/style-alignment/SKILL.md
 .claude/skills/style-alignment/template/design-spec-template.md
+.claude/skills/style-alignment/references/extract-spec.md
+.claude/skills/style-alignment/references/align-checklist.md
 
-# Or install globally (all projects):
-~/.claude/skills/style-alignment/SKILL.md
+# Or copy the entire skill directory globally (including resources):
+~/.claude/skills/style-alignment/
 ```
 
 Invoke via `/style-alignment` or let Claude auto-detect when you mention aligning UI styles.
@@ -58,12 +62,16 @@ Invoke via `/style-alignment` or let Claude auto-detect when you mention alignin
 
 ```bash
 # Project-level (auto-discovered):
-.codex/skills/style-alignment/SKILL.md
-.codex/skills/style-alignment/template/design-spec-template.md
+.agents/skills/style-alignment/SKILL.md
+.agents/skills/style-alignment/template/design-spec-template.md
+.agents/skills/style-alignment/references/extract-spec.md
+.agents/skills/style-alignment/references/align-checklist.md
 
-# Global (all projects):
-~/.codex/skills/style-alignment/SKILL.md
+# Or copy the entire skill directory globally (including resources):
+~/.agents/skills/style-alignment/
 ```
+
+The installer does not delete old .codex/skills installs; remove a redundant legacy copy manually after verifying the new installation.
 
 Codex follows the same [Agent Skills](https://agentskills.io/) standard — the skill auto-activates when your task matches the description.
 
@@ -72,6 +80,8 @@ Codex follows the same [Agent Skills](https://agentskills.io/) standard — the 
 ```bash
 # Place the .mdc rule file in:
 .cursor/rules/style-alignment.mdc
+.style-alignment/references/
+.style-alignment/template/
 ```
 
 The rule auto-activates when editing `.vue`, `.tsx`, `.jsx`, `.html`, `.css`, `.scss`, `.less` files. You can also `@style-alignment` to manually invoke it.
@@ -81,6 +91,8 @@ The rule auto-activates when editing `.vue`, `.tsx`, `.jsx`, `.html`, `.css`, `.
 ```bash
 .trae/skills/style-alignment/SKILL.md
 .trae/skills/style-alignment/template/design-spec-template.md
+.trae/skills/style-alignment/references/extract-spec.md
+.trae/skills/style-alignment/references/align-checklist.md
 ```
 
 ### AGENTS.md (Universal)
@@ -88,11 +100,13 @@ The rule auto-activates when editing `.vue`, `.tsx`, `.jsx`, `.html`, `.css`, `.
 For agents that support `AGENTS.md` (Codex, Cursor, Gemini CLI, Windsurf, GitHub Copilot, etc.):
 
 ```bash
-# Place in project root:
+# Installed at the project root:
 AGENTS.md
+.style-alignment/references/
+.style-alignment/template/
 ```
 
-No frontmatter, no config — just plain markdown instructions.
+No frontmatter or config is needed. The installer adds a marked section to an existing AGENTS.md rather than overwriting it, and replaces only that section on repeat installs. Cursor and AGENTS.md share project-root resources in .style-alignment/.
 
 ## Invoke
 
@@ -142,7 +156,9 @@ style-alignment/
 │   ├── cursor/style-alignment.mdc        # Cursor MDC rule (globs)
 │   └── agents-md/AGENTS.md               # Universal, no frontmatter
 ├── scripts/
-│   └── build.mjs                         # Regenerates all adapters from src/body.md
+│   ├── build.mjs                         # Regenerates all adapters from src/body.md
+│   ├── install.mjs                       # Cross-platform installer
+│   └── install.test.mjs                  # Installer regression tests
 ├── SKILL.md                              # Root = TRAE / Agent Skills standard (also generated)
 ├── install.sh                            # Installer (macOS/Linux)
 ├── install.ps1                           # Installer (Windows)
@@ -163,6 +179,7 @@ All platform adapters share one body: `src/body.md`. The per-platform frontmatte
 
 ```bash
 npm run build      # regenerates SKILL.md + every adapter from src/body.md
+npm test           # verifies installation, resources, and repeat installs
 ```
 
 This guarantees the Claude Code, Codex, Cursor, TRAE, and AGENTS.md versions can never drift apart. The heavy, rarely-needed checklists live in `references/` and are loaded only when the skill reaches the relevant phase.

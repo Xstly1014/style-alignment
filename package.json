@@ -1,14 +1,15 @@
 {
   "name": "style-alignment",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "A multi-platform AI agent skill for pixel-level frontend design alignment with boundary enforcement and feedback-driven methodology evolution. Supports Claude Code, Codex, Cursor, TRAE, and AGENTS.md.",
   "main": "SKILL.md",
   "bin": {
-    "style-alignment": "./install.sh"
+    "style-alignment": "./scripts/install.mjs"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "prepare": "node scripts/build.mjs"
+    "prepare": "node scripts/build.mjs",
+    "test": "node --test scripts/install.test.mjs"
   },
   "files": [
     "SKILL.md",
@@ -47,5 +48,8 @@
   "bugs": {
     "url": "https://github.com/Xstly1014/style-alignment/issues"
   },
-  "homepage": "https://github.com/Xstly1014/style-alignment#readme"
+  "homepage": "https://github.com/Xstly1014/style-alignment#readme",
+  "engines": {
+    "node": ">=18"
+  }
 }
